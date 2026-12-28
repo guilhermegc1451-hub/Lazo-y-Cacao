@@ -76,7 +76,8 @@ const aplicar=ok=>{enlaces(ok);ok?pixel():quitar()};
 ck.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const ok=b.dataset.c==='1';try{localStorage.setItem(KC,JSON.stringify({ok,t:Date.now()}))}catch(e){}ck.hidden=true;aplicar(ok)});
 $$('.ckb').forEach(b=>b.onclick=()=>{ck.hidden=false;ck.querySelector('button').focus()});
 $$('[data-p]').forEach((a,i)=>a.addEventListener('click',()=>{if(px&&leer()!==false)fbq('trackCustom','ClicComprar',{plan:i?'Completo':'Esencial'})}));
-const el=leer();if(el===null){ck.hidden=false;enlaces(false)}else aplicar(el);
+const el=leer();if(el===null){enlaces(false);// El aviso sale al bajar, para no tapar el botón de la primera pantalla. Sin respuesta no hay píxel.
+const sale=()=>{if(scrollY>500){removeEventListener('scroll',sale);if(leer()===null)ck.hidden=false}};addEventListener('scroll',sale,{passive:true});sale()}else aplicar(el);
 // Vídeos: cargan al acercarse y paran fuera de la pantalla
 const vo=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:i})=>{if(i&&!calma){if(!v.src)v.src=v.dataset.m;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px 0px'});$$('video.vd').forEach(v=>{v.muted=true;vo.observe(v)});
 // Medición sin cookies: hasta dónde se llega
