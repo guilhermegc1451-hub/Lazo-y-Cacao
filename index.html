@@ -81,6 +81,8 @@ const el=leer();if(el===null){ck.hidden=false;enlaces(false)}else aplicar(el);
 const vo=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:i})=>{if(i&&!calma){if(!v.src)v.src=v.dataset.m;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px 0px'});$$('video.vd').forEach(v=>{v.muted=true;vo.observe(v)});
 // Medición sin cookies: hasta dónde se llega
 const mide=p=>window.va&&va('pageview',{path:p,route:p});
+// Suma 1 visita al total del día (solo la cantidad: sin cookies y sin datos de la persona)
+try{if(location.hostname==='lazoycacao.vercel.app'&&!navigator.webdriver&&!/bot|crawl|spider|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent)&&(performance.getEntriesByType('navigation')[0]||{}).type!=='reload')fetch('https://zydsillskjuaarfxvmxv.supabase.co/rest/v1/rpc/contar_visita_espanha',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_iQm-h6CaU-YowVfI66qGoA_QkkadQWm'},body:JSON.stringify({p_meta:/[?&]fbclid=|[?&]utm_source=(ig|fb|instagram|facebook|meta)\b/i.test(location.search)||/^https?:\/\/([a-z0-9-]+\.)*(instagram|facebook)\.com(\/|$)/i.test(document.referrer)})}).catch(()=>{})}catch(e){}
 const so=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){mide('/llega/'+e.target.id);so.unobserve(e.target)}}),{rootMargin:'0px 0px -35% 0px'});['libro','pasos','precio','completo','cajas','preguntas'].forEach(i=>so.observe($('#'+i)));
 $$('[data-p]').forEach(a=>a.addEventListener('click',()=>mide('/comprar/'+(a.dataset.p==='1'?'completo':'esencial'))));
 const on={};const io=new IntersectionObserver(l=>{l.forEach(e=>on[e.target.id||'h']=e.isIntersecting);$('.ba').classList.toggle('on',!on.h&&!on.precio)});io.observe($('.he .cta'));io.observe($('#precio'));
